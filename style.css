@@ -223,3 +223,8 @@ h1,h2,h3,.logo{font-family:'Space Grotesk',sans-serif}
   .about{gap:30px}
   .hero-tag{letter-spacing:1px}
 }
+
+/* ===== pixel portrait ===== */
+.portrait{width:200px;aspect-ratio:640/570;border-radius:22px;overflow:hidden;margin-bottom:28px;border:1px solid #8b5cf666;box-shadow:0 20px 60px #8b5cf644;cursor:crosshair;touch-action:none;position:relative}
+.portrait canvas{width:100%;height:100%;display:block}
+@media(min-width:1380px){.portrait{position:absolute;right:5vw;top:50%;transform:translateY(-46%);width:clamp(220px,17vw,300px);margin:0}.portrait.reveal{transform:translateY(-46%)}}
