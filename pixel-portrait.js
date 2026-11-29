@@ -1,7 +1,7 @@
 (function(){
   var wrap=document.getElementById('portrait');if(!wrap)return;
   var cv=wrap.querySelector('canvas'),ctx=cv.getContext('2d');
-  var img=new Image();img.src='photo.jpg?v=2';
+  var img=new Image();img.src='photo.png?v=3';
   var CELL=14,W,H,cols,rows,lv,tiny,tctx,mx=-999,my=-999,active=false,raf=null,dpr=Math.min(window.devicePixelRatio||1,2);
   function size(){
     var r=wrap.getBoundingClientRect();W=Math.round(r.width);H=Math.round(r.height);
