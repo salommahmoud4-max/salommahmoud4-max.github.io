@@ -421,3 +421,43 @@ h1,h2,h3,.logo{font-family:'Space Grotesk',sans-serif}
   .screen{clip-path:none}
 }
 .grad .w>span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ===== v5: laptop open by default + hoverable scene objects ===== */
+.lid{transform:scaleY(1)!important;transition:filter .3s}
+.laptop:hover .lid,.laptop:focus-visible .lid{filter:brightness(1.18)}
+.screenglow{opacity:.4;animation:glowPulse 2.6s ease-in-out infinite alternate}
+.scene.open .screenglow{opacity:.8}
+.edge{display:none}
+.hand{animation:type .5s ease-in-out infinite alternate;animation-play-state:paused}
+.scene.open .hand{animation-play-state:running}
+.lhalo{opacity:0;transition:opacity .3s;filter:blur(10px)}
+.laptop:hover .lhalo,.laptop.hot .lhalo{opacity:.75}
+.laptop:hover .hint{animation-duration:.8s}
+.hint{transition:opacity .3s}
+
+.obj{cursor:pointer;outline:none}
+.obj .halo,.obj .halo2,.bh{opacity:0;transition:opacity .35s;pointer-events:none}
+.obj .halo{fill-opacity:.24}.obj .halo2{fill-opacity:.42}
+.obj:hover .halo,.obj:hover .halo2,.obj.hot .halo,.obj.hot .halo2{opacity:1;animation:haloPulse 1.2s ease-in-out infinite alternate}
+@keyframes haloPulse{from{opacity:.55}to{opacity:1}}
+.obj .art{transform-box:view-box;transition:transform .45s cubic-bezier(.3,1.7,.5,1)}
+.obj:hover .art,.obj.hot .art{transform:scale(1.08)}
+.o-ring:hover .art,.o-ring.hot .art{transform:scale(1.07) rotate(-3deg)}
+.o-ring:hover .ringglow,.o-ring.hot .ringglow{animation:none;opacity:1}
+.o-books:hover .art,.o-books.hot .art{transform:translateY(-6px) rotate(-2deg) scale(1.06)}
+.o-plant:hover .art,.o-plant.hot .art{transform:scale(1.14)}
+.o-plant:hover .plant,.o-plant.hot .plant{animation-duration:.45s}
+.o-mug:hover .steam,.o-mug.hot .steam{animation-duration:1s}
+.o-mug:hover .art,.o-mug.hot .art{transform:translateY(-4px) rotate(-6deg) scale(1.1)}
+.o-cat .eyeo{opacity:0}
+.o-cat:hover .eyeo,.o-cat.hot .eyeo{opacity:1}.o-cat:hover .eyez,.o-cat.hot .eyez{opacity:0}
+.o-cat:hover .tail,.o-cat.hot .tail{animation-duration:.45s}
+.o-cat:hover .art,.o-cat.hot .art{transform:translateY(-5px) scale(1.07)}
+.o-cat:hover .zzz,.o-cat.hot .zzz{animation-duration:1.6s}
+.o-fl:hover .art,.o-fl.hot .art{transform:scale(1.9) rotate(180deg)}
+.o-fl .art{transition:transform .6s cubic-bezier(.3,1.5,.5,1)}
+.bh{transform-box:fill-box;transform-origin:center}
+.o-lights:hover .bh,.o-lights.hot .bh{opacity:.8;transform:scale(1.5);animation:haloPulse .8s ease-in-out infinite alternate}
+.o-lights .b{transform-box:fill-box;transform-origin:center;transition:transform .3s}
+.o-lights:hover .b,.o-lights.hot .b{transform:scale(1.7);animation-duration:.5s}
+@media(prefers-reduced-motion:reduce){.obj .art{transition:none}.obj:hover .halo,.obj:hover .halo2,.o-lights:hover .bh{animation:none}}

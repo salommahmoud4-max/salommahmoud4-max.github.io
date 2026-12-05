@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 
@@ -67,16 +67,10 @@
 
       <!-- string lights -->
       <g class="rise" style="--i:0">
-        <path d="M-10 34 Q160 78 320 44 T650 40" fill="none" stroke="#6d5bb0" stroke-width="1.5"/>
-        <g class="bulbs">
-          <circle class="b b1" cx="60" cy="52" r="4.5" fill="#fbbf24"/>
-          <circle class="b b2" cx="140" cy="64" r="4.5" fill="#f472b6"/>
-          <circle class="b b3" cx="220" cy="62" r="4.5" fill="#a78bfa"/>
-          <circle class="b b1" cx="300" cy="47" r="4.5" fill="#60a5fa"/>
-          <circle class="b b2" cx="380" cy="42" r="4.5" fill="#fbbf24"/>
-          <circle class="b b3" cx="460" cy="45" r="4.5" fill="#f472b6"/>
-          <circle class="b b1" cx="540" cy="45" r="4.5" fill="#a78bfa"/>
-          <circle class="b b2" cx="610" cy="40" r="4.5" fill="#60a5fa"/>
+        <g class="obj o-lights" style="--g:#fbbf24">
+          <path d="M-10 34 Q160 78 320 44 T650 40" fill="none" stroke="#6d5bb0" stroke-width="1.5"/>
+          <g class="bulbs"><circle class="bh" cx="60" cy="52" r="13" fill="#fbbf24"/><circle class="b b1" cx="60" cy="52" r="4.5" fill="#fbbf24"/><circle class="bh" cx="140" cy="64" r="13" fill="#f472b6"/><circle class="b b2" cx="140" cy="64" r="4.5" fill="#f472b6"/><circle class="bh" cx="220" cy="62" r="13" fill="#a78bfa"/><circle class="b b3" cx="220" cy="62" r="4.5" fill="#a78bfa"/><circle class="bh" cx="300" cy="47" r="13" fill="#60a5fa"/><circle class="b b1" cx="300" cy="47" r="4.5" fill="#60a5fa"/><circle class="bh" cx="380" cy="42" r="13" fill="#fbbf24"/><circle class="b b2" cx="380" cy="42" r="4.5" fill="#fbbf24"/><circle class="bh" cx="460" cy="45" r="13" fill="#f472b6"/><circle class="b b3" cx="460" cy="45" r="4.5" fill="#f472b6"/><circle class="bh" cx="540" cy="45" r="13" fill="#a78bfa"/><circle class="b b1" cx="540" cy="45" r="4.5" fill="#a78bfa"/><circle class="bh" cx="610" cy="40" r="13" fill="#60a5fa"/><circle class="b b2" cx="610" cy="40" r="4.5" fill="#60a5fa"/></g>
+          <path d="M-10 34 Q160 78 320 44 T650 40" fill="none" stroke="transparent" stroke-width="30" pointer-events="stroke"/>
         </g>
       </g>
 
@@ -89,22 +83,40 @@
 
       <!-- ring light + phone -->
       <g class="rise" style="--i:1">
-        <path d="M70 334 L70 214 M70 334 L44 346 M70 334 L96 346 M70 334 L70 350" stroke="#6d5bb0" stroke-width="4" stroke-linecap="round" fill="none"/>
-        <circle class="ringglow" cx="70" cy="178" r="42" fill="url(#gRing)"/>
-        <circle cx="70" cy="178" r="36" fill="none" stroke="#fff3ea" stroke-width="8"/>
-        <circle cx="70" cy="178" r="36" fill="none" stroke="#f9a8d4" stroke-opacity=".6" stroke-width="2"/>
-        <rect x="62" y="166" width="16" height="26" rx="3" fill="#1b1240" stroke="#c4b5fd" stroke-width="1.5"/>
-        <circle cx="70" cy="171" r="1.8" fill="#a78bfa"/>
-        <circle class="rec" cx="94" cy="148" r="3" fill="#ef4444"/>
+        <g class="obj o-ring" style="--g:#f9a8d4">
+          <circle class="halo" cx="70" cy="178" r="64" fill="var(--g)"/><circle class="halo2" cx="70" cy="178" r="52" fill="var(--g)"/>
+          <g class="art" style="transform-origin:70px 340px">
+            <path d="M70 334 L70 214 M70 334 L44 346 M70 334 L96 346 M70 334 L70 350" stroke="#6d5bb0" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <circle class="ringglow" cx="70" cy="178" r="42" fill="url(#gRing)"/>
+            <circle cx="70" cy="178" r="36" fill="none" stroke="#fff3ea" stroke-width="8"/>
+            <circle cx="70" cy="178" r="36" fill="none" stroke="#f9a8d4" stroke-opacity=".6" stroke-width="2"/>
+            <rect x="62" y="166" width="16" height="26" rx="3" fill="#1b1240" stroke="#c4b5fd" stroke-width="1.5"/>
+            <circle cx="70" cy="171" r="1.8" fill="#a78bfa"/>
+            <circle class="rec" cx="94" cy="148" r="3" fill="#ef4444"/>
+          </g>
+          <circle cx="70" cy="178" r="48" fill="transparent"/><rect x="58" y="214" width="24" height="136" fill="transparent"/>
+        </g>
       </g>
 
       <!-- books + plant -->
       <g class="rise" style="--i:2">
-        <rect x="112" y="316" width="56" height="11" rx="2" fill="#ec4899"/>
-        <rect x="116" y="306" width="46" height="10" rx="2" fill="#8b5cf6"/>
-        <rect x="114" y="297" width="50" height="9" rx="2" fill="#60a5fa"/>
-        <path d="M128 297 L132 278 H150 L154 297Z" fill="#c084fc"/>
-        <g class="plant"><path d="M141 278 Q130 260 120 262 Q124 276 141 278Z M141 278 Q141 254 141 246 Q150 258 141 278Z M141 278 Q152 262 164 264 Q158 278 141 278Z" fill="#34d399"/></g>
+        <g class="obj o-books" style="--g:#a78bfa">
+          <ellipse class="halo" cx="140" cy="312" rx="50" ry="30" fill="var(--g)"/><ellipse class="halo2" cx="140" cy="312" rx="40" ry="22" fill="var(--g)"/>
+          <g class="art" style="transform-origin:140px 327px">
+            <rect x="112" y="316" width="56" height="11" rx="2" fill="#ec4899"/>
+            <rect x="116" y="306" width="46" height="10" rx="2" fill="#8b5cf6"/>
+            <rect x="114" y="297" width="50" height="9" rx="2" fill="#60a5fa"/>
+          </g>
+          <rect x="108" y="294" width="64" height="36" fill="transparent"/>
+        </g>
+        <g class="obj o-plant" style="--g:#34d399">
+          <circle class="halo" cx="141" cy="266" r="36" fill="var(--g)"/><circle class="halo2" cx="141" cy="266" r="26" fill="var(--g)"/>
+          <g class="art" style="transform-origin:141px 297px">
+            <path d="M128 297 L132 278 H150 L154 297Z" fill="#c084fc"/>
+            <g class="plant"><path d="M141 278 Q130 260 120 262 Q124 276 141 278Z M141 278 Q141 254 141 246 Q150 258 141 278Z M141 278 Q152 262 164 264 Q158 278 141 278Z" fill="#34d399"/></g>
+          </g>
+          <rect x="118" y="244" width="50" height="54" fill="transparent"/>
+        </g>
       </g>
 
       <!-- Salma -->
@@ -145,6 +157,7 @@
         <rect x="350" y="312" width="200" height="8" rx="4" fill="#3a2559"/>
         <rect x="362" y="320" width="6" height="16" fill="#2a1a45"/><rect x="532" y="320" width="6" height="16" fill="#2a1a45"/>
         <g id="laptop" class="laptop" role="button" tabindex="0" aria-label="Open Salma's work">
+          <rect class="lhalo" x="372" y="196" width="156" height="120" rx="16" fill="#c4b5fd"/>
           <rect x="350" y="186" width="200" height="136" fill="transparent"/>
           <g class="lid">
             <rect x="384" y="212" width="132" height="92" rx="7" fill="#e1d8f7"/>
@@ -167,29 +180,42 @@
           </g>
         </g>
         <!-- mug -->
-        <rect x="533" y="291" width="16" height="21" rx="3" fill="#f9a8d4"/>
-        <path d="M549 296 q8 0 8 7 q0 6 -8 6" fill="none" stroke="#f9a8d4" stroke-width="3"/>
-        <path class="steam st1" d="M537 286 q-5 -8 0 -14" fill="none" stroke="#ede9fe" stroke-width="2" stroke-linecap="round"/>
-        <path class="steam st2" d="M545 286 q-5 -8 0 -14" fill="none" stroke="#ede9fe" stroke-width="2" stroke-linecap="round"/>
+        <g class="obj o-mug" style="--g:#f9a8d4">
+          <circle class="halo" cx="544" cy="298" r="34" fill="var(--g)"/><circle class="halo2" cx="544" cy="298" r="24" fill="var(--g)"/>
+          <g class="art" style="transform-origin:544px 312px">
+            <rect x="533" y="291" width="16" height="21" rx="3" fill="#f9a8d4"/>
+            <path d="M549 296 q8 0 8 7 q0 6 -8 6" fill="none" stroke="#f9a8d4" stroke-width="3"/>
+            <path class="steam st1" d="M537 286 q-5 -8 0 -14" fill="none" stroke="#ede9fe" stroke-width="2" stroke-linecap="round"/>
+            <path class="steam st2" d="M545 286 q-5 -8 0 -14" fill="none" stroke="#ede9fe" stroke-width="2" stroke-linecap="round"/>
+          </g>
+          <rect x="528" y="268" width="32" height="46" fill="transparent"/>
+        </g>
       </g>
 
       <!-- cat -->
       <g class="rise" style="--i:5">
-        <path class="tail" d="M626 322 Q640 306 628 296" fill="none" stroke="#9d8fb8" stroke-width="7" stroke-linecap="round"/>
-        <ellipse cx="596" cy="322" rx="34" ry="17" fill="#9d8fb8"/>
-        <circle cx="568" cy="314" r="13" fill="#9d8fb8"/>
-        <path d="M558 306 L560 292 L569 301Z M570 301 L578 292 L579 307Z" fill="#9d8fb8"/>
-        <path d="M562 314 q3 3 6 0 M571 314 q3 3 6 0" stroke="#2a1850" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-        <text class="zzz z1" x="574" y="288" font-size="11" fill="#c4b5fd" font-family="Space Grotesk,sans-serif" font-weight="700">z</text>
-        <text class="zzz z2" x="582" y="278" font-size="13" fill="#c4b5fd" font-family="Space Grotesk,sans-serif" font-weight="700">z</text>
+        <g class="obj o-cat" style="--g:#c4b5fd">
+          <ellipse class="halo" cx="596" cy="314" rx="62" ry="38" fill="var(--g)"/><ellipse class="halo2" cx="596" cy="314" rx="50" ry="30" fill="var(--g)"/>
+          <g class="art" style="transform-origin:596px 336px">
+            <path class="tail" d="M626 322 Q640 306 628 296" fill="none" stroke="#9d8fb8" stroke-width="7" stroke-linecap="round"/>
+            <ellipse cx="596" cy="322" rx="34" ry="17" fill="#9d8fb8"/>
+            <circle cx="568" cy="314" r="13" fill="#9d8fb8"/>
+            <path d="M558 306 L560 292 L569 301Z M570 301 L578 292 L579 307Z" fill="#9d8fb8"/>
+            <path class="eyez" d="M562 314 q3 3 6 0 M571 314 q3 3 6 0" stroke="#2a1850" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <path class="eyeo" d="M562 314 q3 -3 6 0 M571 314 q3 -3 6 0" stroke="#2a1850" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <text class="zzz z1" x="574" y="288" font-size="11" fill="#c4b5fd" font-family="Space Grotesk,sans-serif" font-weight="700">z</text>
+            <text class="zzz z2" x="582" y="278" font-size="13" fill="#c4b5fd" font-family="Space Grotesk,sans-serif" font-weight="700">z</text>
+          </g>
+          <rect x="552" y="286" width="90" height="50" fill="transparent"/>
+        </g>
       </g>
 
       <!-- floating bits -->
       <g class="floaters">
-        <use href="#star" class="fl f1" x="190" y="110" fill="#fde68a" transform="translate(0 0) scale(.9)" style="transform-origin:190px 110px"/>
-        <use href="#heart" class="fl f2" x="350" y="130" fill="#f472b6" style="transform-origin:350px 130px"/>
-        <use href="#star" class="fl f3" x="590" y="130" fill="#c4b5fd" style="transform-origin:590px 130px"/>
-        <use href="#star" class="fl f2" x="30" y="110" fill="#f9a8d4" style="transform-origin:30px 110px;transform:scale(.7)"/>
+        <g class="obj o-fl" style="--g:#fde68a"><circle class="halo" cx="190" cy="110" r="26" fill="var(--g)"/><g class="art" style="transform-origin:190px 110px"><use href="#star" class="fl f1" x="190" y="110" fill="#fde68a"/></g><circle cx="190" cy="110" r="20" fill="transparent"/></g>
+        <g class="obj o-fl" style="--g:#f472b6"><circle class="halo" cx="350" cy="130" r="26" fill="var(--g)"/><g class="art" style="transform-origin:350px 130px"><use href="#heart" class="fl f2" x="350" y="130" fill="#f472b6"/></g><circle cx="350" cy="130" r="20" fill="transparent"/></g>
+        <g class="obj o-fl" style="--g:#c4b5fd"><circle class="halo" cx="590" cy="130" r="26" fill="var(--g)"/><g class="art" style="transform-origin:590px 130px"><use href="#star" class="fl f3" x="590" y="130" fill="#c4b5fd"/></g><circle cx="590" cy="130" r="20" fill="transparent"/></g>
+        <g class="obj o-fl" style="--g:#f9a8d4"><circle class="halo" cx="30" cy="110" r="22" fill="var(--g)"/><g class="art" style="transform-origin:30px 110px"><use href="#star" class="fl f2" x="30" y="110" fill="#f9a8d4"/></g><circle cx="30" cy="110" r="18" fill="transparent"/></g>
       </g>
       <g class="burst">
         <use href="#heart" class="bu bu1" x="420" y="236" fill="#f472b6"/>
@@ -375,7 +401,7 @@
   <video id="modalVideo" controls playsinline></video>
 </div>
 
-<script src="script.js?v=4"></script>
+<script src="script.js?v=5"></script>
 <script src="pixel-portrait.js?v=8"></script>
 </body>
 </html>

@@ -122,7 +122,7 @@ function openWork() {
     document.body.style.overflow = 'hidden';
     if (window.__portraitIntro) window.__portraitIntro();
     $('#screenClose').focus({ preventScroll: true });
-  }, reduce ? 0 : 850);
+  }, reduce ? 0 : 500);
 }
 function closeWork(goTo) {
   screenEl.classList.remove('show');
@@ -188,3 +188,10 @@ if (finePointer && !reduce) {
   document.addEventListener('pointerleave', () => g.classList.remove('on'));
   $$('.sky .layer').forEach(l => l.style.setProperty('--d', l.dataset.depth));
 }
+
+/* ---- scene objects: touch tap = glow for a moment ---- */
+$$('.scene .obj').forEach(o => o.addEventListener('pointerdown', e => {
+  if (e.pointerType === 'mouse') return;
+  o.classList.add('hot'); clearTimeout(o._t); o._t = setTimeout(() => o.classList.remove('hot'), 1300);
+}));
+laptop.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') { laptop.classList.add('hot'); setTimeout(() => laptop.classList.remove('hot'), 900); } });
