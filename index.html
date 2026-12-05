@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 
@@ -52,7 +52,7 @@
 
   <div class="scene" id="scene">
     <div class="moon" aria-hidden="true"></div>
-    <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of Salma sitting beside a laptop under a night sky. Tap the laptop to open her work.">
+    <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of Salma sitting beside a laptop under a night sky. Tap the laptop to open her work, Salma for about her, the phone for contact, the plant for her services.">
       <defs>
         <linearGradient id="gHill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1b66"/><stop offset="1" stop-color="#07070c"/></linearGradient>
         <linearGradient id="gHill2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2487"/><stop offset="1" stop-color="#0d0a22"/></linearGradient>
@@ -90,11 +90,19 @@
             <circle class="ringglow" cx="70" cy="178" r="42" fill="url(#gRing)"/>
             <circle cx="70" cy="178" r="36" fill="none" stroke="#fff3ea" stroke-width="8"/>
             <circle cx="70" cy="178" r="36" fill="none" stroke="#f9a8d4" stroke-opacity=".6" stroke-width="2"/>
-            <rect x="62" y="166" width="16" height="26" rx="3" fill="#1b1240" stroke="#c4b5fd" stroke-width="1.5"/>
-            <circle cx="70" cy="171" r="1.8" fill="#a78bfa"/>
             <circle class="rec" cx="94" cy="148" r="3" fill="#ef4444"/>
           </g>
           <circle cx="70" cy="178" r="48" fill="transparent"/><rect x="58" y="214" width="24" height="136" fill="transparent"/>
+        </g>
+        <g class="obj o-phone" id="phone" style="--g:#f9a8d4" role="button" tabindex="0" aria-label="Contact Salma">
+          <circle class="halo" cx="70" cy="178" r="34" fill="var(--g)"/><circle class="halo2" cx="70" cy="178" r="24" fill="var(--g)"/>
+          <g class="art" style="transform-origin:70px 178px">
+            <rect x="58" y="158" width="24" height="40" rx="4.5" fill="#1b1240" stroke="#c4b5fd" stroke-width="1.8"/>
+            <rect x="61" y="163" width="18" height="28" rx="2" fill="url(#gScreen)" opacity=".6"/>
+            <circle cx="70" cy="194" r="1.8" fill="#c4b5fd"/>
+          </g>
+          <rect x="36" y="136" width="68" height="84" fill="transparent"/>
+          <g class="tip"><rect x="24" y="110" width="92" height="26" rx="13" fill="#1b1240" stroke="#c4b5fd" stroke-opacity=".8"/><text x="70" y="128" text-anchor="middle" font-size="12" font-weight="600" fill="#fff" font-family="Space Grotesk,sans-serif">contact ✦</text></g>
         </g>
       </g>
 
@@ -109,18 +117,20 @@
           </g>
           <rect x="108" y="294" width="64" height="36" fill="transparent"/>
         </g>
-        <g class="obj o-plant" style="--g:#34d399">
+        <g class="obj o-plant" id="plant" style="--g:#34d399" role="button" tabindex="0" aria-label="Services Salma offers">
           <circle class="halo" cx="141" cy="266" r="36" fill="var(--g)"/><circle class="halo2" cx="141" cy="266" r="26" fill="var(--g)"/>
           <g class="art" style="transform-origin:141px 297px">
             <path d="M128 297 L132 278 H150 L154 297Z" fill="#c084fc"/>
             <g class="plant"><path d="M141 278 Q130 260 120 262 Q124 276 141 278Z M141 278 Q141 254 141 246 Q150 258 141 278Z M141 278 Q152 262 164 264 Q158 278 141 278Z" fill="#34d399"/></g>
           </g>
-          <rect x="118" y="244" width="50" height="54" fill="transparent"/>
+          <rect x="110" y="238" width="66" height="70" fill="transparent"/>
+          <g class="tip"><rect x="87" y="212" width="108" height="26" rx="13" fill="#1b1240" stroke="#34d399" stroke-opacity=".8"/><text x="141" y="230" text-anchor="middle" font-size="12" font-weight="600" fill="#fff" font-family="Space Grotesk,sans-serif">services ✦</text></g>
         </g>
       </g>
 
       <!-- Salma -->
-      <g class="salma rise" style="--i:3">
+      <g class="salma rise obj o-girl" id="girl" style="--i:3;--g:#c4b5fd" role="button" tabindex="0" aria-label="About Salma — who is me">
+        <circle class="halo" cx="256" cy="196" r="88" fill="var(--g)"/><circle class="halo2" cx="256" cy="196" r="72" fill="var(--g)"/>
         <g class="body">
           <path d="M168 320 Q176 290 226 286 L292 286 Q340 290 346 320 Q334 334 258 334 Q184 334 168 320Z" fill="#4c2f9a"/>
           <path d="M206 316 Q256 300 304 316" stroke="#6d4fd0" stroke-width="2.5" fill="none" stroke-linecap="round"/>
@@ -135,6 +145,7 @@
           <path d="M292 240 Q326 270 368 296" stroke="#8b5cf6" stroke-width="19" stroke-linecap="round" fill="none"/>
           <circle class="hand" cx="378" cy="298" r="8.5" fill="#f3c9a6"/>
         </g>
+        <rect x="196" y="118" width="130" height="222" fill="transparent"/>
         <g class="head">
           <path d="M256 124 C219 124 207 156 209 184 C211 212 233 232 256 232 C279 232 301 212 303 184 C305 156 293 124 256 124Z" fill="url(#gHijab)"/>
           <path d="M232 140 Q222 168 226 196 M280 140 Q290 168 286 196" stroke="#8d62d6" stroke-width="2" fill="none" stroke-linecap="round" opacity=".5"/>
@@ -149,6 +160,7 @@
           <circle cx="238" cy="194" r="5" fill="#f472b6" opacity=".45"/><circle cx="274" cy="194" r="5" fill="#f472b6" opacity=".45"/>
           <path d="M248 197 Q256 206 264 197" stroke="#b0405f" stroke-width="2.2" fill="none" stroke-linecap="round"/>
         </g>
+        <g class="tip"><rect x="200" y="84" width="112" height="26" rx="13" fill="#1b1240" stroke="#c4b5fd" stroke-opacity=".8"/><text x="256" y="102" text-anchor="middle" font-size="12" font-weight="600" fill="#fff" font-family="Space Grotesk,sans-serif">about me ✦</text></g>
       </g>
 
       <!-- laptop -->
@@ -401,7 +413,7 @@
   <video id="modalVideo" controls playsinline></video>
 </div>
 
-<script src="script.js?v=5"></script>
+<script src="script.js?v=6"></script>
 <script src="pixel-portrait.js?v=8"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-/* ===== Salma Mahmoud — Portfolio script (v4) ===== */
+/* ===== Salma Mahmoud — Portfolio script (v6) ===== */
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 const $ = (s, r = document) => r.querySelector(s);
@@ -195,3 +195,20 @@ $$('.scene .obj').forEach(o => o.addEventListener('pointerdown', e => {
   o.classList.add('hot'); clearTimeout(o._t); o._t = setTimeout(() => o.classList.remove('hot'), 1300);
 }));
 laptop.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') { laptop.classList.add('hot'); setTimeout(() => laptop.classList.remove('hot'), 900); } });
+
+/* ---- v6: scene objects open their section — Salma → about, phone → contact, plant → services ---- */
+function openSection(sel) {
+  const t = document.querySelector(sel);
+  if (!t) return;
+  t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash');
+  clearTimeout(t._flash); t._flash = setTimeout(() => t.classList.remove('flash'), 2500);
+}
+[['#girl', '#about'], ['#phone', '#contact'], ['#plant', '#services']].forEach(([objSel, secSel]) => {
+  const el = document.querySelector(objSel);
+  if (!el) return;
+  el.addEventListener('click', () => openSection(secSel));
+  el.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openSection(secSel); }
+  });
+});
