@@ -40,12 +40,14 @@
   wrap.addEventListener('pointerdown',pos);
   wrap.addEventListener('pointerleave',function(){active=false;kick();});
   wrap.addEventListener('pointerup',function(e){if(e.pointerType!=='mouse'){active=false;kick();}});
-  function init(){
-    size();draw();
-    // intro: reveal sweeps across once
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function intro(){
+    if(reduce){lv.fill(1);kick();return;}
     var t0=performance.now();(function sweep(n){var p=(n-t0)/1800;if(p>=1)return;mx=p*W;my=H*0.4+Math.sin(p*6)*H*0.2;active=true;kick();requestAnimationFrame(sweep);})(t0);
     setTimeout(function(){active=false;kick();},1900);
   }
+  window.__portraitIntro=function(){size();draw();intro();};
+  function init(){size();draw();intro();}
   function ready(){init();window.addEventListener('resize',function(){size();kick();});}
   if(img.complete)ready();else img.onload=ready;
 })();
