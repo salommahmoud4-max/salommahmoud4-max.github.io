@@ -465,13 +465,16 @@ h1,h2,h3,.logo{font-family:'Space Grotesk',sans-serif}
 /* ===== v6: Salma → about, phone → contact, plant → services ===== */
 .o-girl,.o-phone,.o-plant{cursor:pointer}
 .o-girl:focus-visible .halo,.o-phone:focus-visible .halo,.o-plant:focus-visible .halo{opacity:1}
-.tip{opacity:0;transition:opacity .25s;pointer-events:none}
+.tip{opacity:.9;pointer-events:auto;cursor:pointer;transition:opacity .25s;animation:tipFloat 3.6s ease-in-out infinite alternate}
+.o-girl .tip{animation-delay:-.6s}.o-phone .tip{animation-delay:-1.2s}.o-plant .tip{animation-delay:-2.4s}
 .o-girl:hover .tip,.o-girl:focus-visible .tip,.o-girl.hot .tip,
 .o-phone:hover .tip,.o-phone:focus-visible .tip,.o-phone.hot .tip,
-.o-plant:hover .tip,.o-plant:focus-visible .tip,.o-plant.hot .tip{opacity:1;animation:tipFloat 1.1s ease-in-out infinite alternate}
+.o-plant:hover .tip,.o-plant:focus-visible .tip,.o-plant.hot .tip{opacity:1;animation-duration:1.1s}
 @keyframes tipFloat{from{translate:0 0}to{translate:0 -4px}}
+.scene.open .tip{opacity:0}
+@media (max-width:600px){.tip,.hint{transform-box:fill-box;transform-origin:center;transform:scale(1.22)}}
 .o-girl:hover .head,.o-girl.hot .head{animation-duration:2.2s}
 .o-phone:hover .art,.o-phone.hot .art{transform:rotate(-8deg) scale(1.14)}
 .section.flash .section-head h2,.about.flash h2,.contact.flash h2{animation:headGlow 2s ease-out .45s}
 @keyframes headGlow{0%{text-shadow:0 0 0 rgba(196,181,253,0)}28%{text-shadow:0 0 34px rgba(196,181,253,.9),0 0 76px rgba(236,72,153,.4)}100%{text-shadow:0 0 0 rgba(196,181,253,0)}}
-@media(prefers-reduced-motion:reduce){.tip{transition:none}.o-girl:hover .tip,.o-phone:hover .tip,.o-plant:hover .tip{animation:none}}
+@media(prefers-reduced-motion:reduce){.tip,.hint{animation:none;transition:none}}
